@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | FoodShare{% endblock %}
+{% block content %}
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h3>ADMINISTRATION</h3>
+        <a class="active" href="/admin">▦ Overview</a>
+        <a href="#users">♙ Users</a>
+        <a href="#donations">♡ Donations</a>
+        <a href="#requests">♧ Requests</a>
+        <a href="/logout">↗ Logout</a>
+    </aside>
+
+    <div class="dashboard-content">
+        <div class="dashboard-heading">
+            <span class="eyebrow">CONTROL CENTER</span>
+            <h1>Admin dashboard 👋</h1>
+            <p>Monitor the FoodShare platform and manage food distribution.</p>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric"><span>Registered users</span><h2>{{ counts.users }}</h2></div>
+            <div class="metric"><span>Total donations</span><h2>{{ counts.donations }}</h2></div>
+            <div class="metric"><span>Food requests</span><h2>{{ counts.requests }}</h2></div>
+        </div>
+
+        <div class="panel" id="requests">
+            <h2>Manage food requests</h2>
+            {% if requests %}
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Food</th><th>Receiver</th><th>Status</th><th>Actions</th></tr>
+                    {% for r in requests %}
+                    <tr>
+                        <td>{{ r.food_name }}</td>
+                        <td>{{ r.receiver_name }}</td>
+                        <td>{{ r.status }}</td>
+                        <td>
+                            {% if r.status == 'Pending' %}
+                            <form method="POST" action="/admin/request/{{ r.id }}/approve" style="display:inline">
+                                <button class="btn btn-orange" type="submit">Approve</button>
+                            </form>
+                            <form method="POST" action="/admin/request/{{ r.id }}/reject" style="display:inline">
+                                <button class="btn btn-outline" type="submit">Reject</button>
+                            </form>
+                            {% elif r.status == 'Approved' %}
+                            <form method="POST" action="/admin/request/{{ r.id }}/complete">
+                                <button class="btn btn-orange" type="submit">Mark completed</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% else %}
+            <div class="empty">No food requests to manage.</div>
+            {% endif %}
+        </div>
+
+        <div class="panel" id="users">
+            <h2>Registered users</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Name</th><th>Email</th><th>Role</th></tr>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>{{ u.role }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <div class="panel" id="donations">
+            <h2>All food donations</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Food</th><th>Donor</th><th>Quantity</th><th>Location</th><th>Status</th></tr>
+                    {% for d in donations %}
+                    <tr>
+                        <td>{{ d.food_name }}</td>
+                        <td>{{ d.donor_name }}</td>
+                        <td>{{ d.quantity }}</td>
+                        <td>{{ d.location }}</td>
+                        <td>{{ d.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+{% block title %}Login | FoodShare{% endblock %}
+{% block content %}
+
+<div class="form-card">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>Login to FoodShare</h1>
+    <p>Continue making a difference, one meal at a time.</p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Email address</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button class="btn btn-orange full-btn" type="submit">Login →</button>
+    </form>
+
+    <p style="margin-top:22px;text-align:center">
+        New to FoodShare? <a href="/register" style="color:#f47732;font-weight:700">Create an account</a>
+    </p>
+</div>
+
+{% endblock %}

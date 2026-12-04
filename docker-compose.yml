@@ -1,0 +1,16 @@
+
+services:
+  foodshare:
+    build: .
+    container_name: foodshare-app
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: foodshare-container-secret
+      FOODSHARE_DB: /app/data/foodshare.db
+    volumes:
+      - foodshare_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  foodshare_data:

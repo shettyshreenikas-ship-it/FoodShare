@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+{% block title %}FoodShare | Food for Everyone{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div>
+        <span class="eyebrow">FOOD WASTE TO FOOD HOPE</span>
+        <h1>Good food.<br>Good people.<br><span>Greater impact.</span></h1>
+        <p>FoodShare connects restaurants, communities and people to make sure surplus food reaches those who need it. Share a meal. Change a life.</p>
+
+        <div class="hero-actions">
+            <a href="/register" class="btn btn-orange">Start sharing →</a>
+            <a href="#how" class="btn btn-outline">How it works</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat"><strong>{{ stats.donations }}+</strong><small>Donations</small></div>
+            <div class="stat"><strong>{{ stats.users }}+</strong><small>Community members</small></div>
+            <div class="stat"><strong>{{ stats.requests }}+</strong><small>Food requests</small></div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900" alt="Fresh healthy food">
+        <div class="hero-note">❤️ Every meal matters<br><b>Join the food-sharing movement</b></div>
+    </div>
+</section>
+
+<section class="section section-center" id="how">
+    <span class="eyebrow">SIMPLE. MEANINGFUL. IMPACTFUL.</span>
+    <h2 class="section-title">How FoodShare works</h2>
+    <p class="section-description">Three simple steps to make a difference.</p>
+
+    <div class="card-grid">
+        <div class="card"><div class="card-body">
+            <div class="food-placeholder">🍱</div>
+            <h3>1. Donate food</h3>
+            <p>Restaurants, organisations and individuals list their surplus food with quantity and pickup details.</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <div class="food-placeholder">🤝</div>
+            <h3>2. Request food</h3>
+            <p>Receivers explore available donations and submit requests for the food they need.</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <div class="food-placeholder">💚</div>
+            <h3>3. Share happiness</h3>
+            <p>Administrators manage requests and track food distribution through one platform.</p>
+        </div></div>
+    </div>
+</section>
+
+<section class="section">
+    <span class="eyebrow">COMMUNITY FOOD BOARD</span>
+    <h2 class="section-title">Freshly shared donations</h2>
+    <p class="section-description">Explore food currently available in the community.</p>
+
+    <div class="card-grid">
+        {% for item in donations %}
+        <div class="card">
+            <div class="food-placeholder">🥗</div>
+            <div class="card-body">
+                <span class="badge">{{ item.category or 'Food' }}</span>
+                <h3 style="margin-top:12px">{{ item.food_name }}</h3>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>📍 {{ item.location }}</p>
+                <p>Expires: {{ item.expiry }}</p>
+                <a href="/login" class="btn btn-orange" style="margin-top:15px">Login to request</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="card"><div class="card-body empty">
+            <h3>🍽️ No donations yet</h3>
+            <p>Be the first person to share food with your community!</p>
+            <a href="/register" class="btn btn-orange" style="margin-top:15px">Become a donor</a>
+        </div></div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section section-center" style="background:#fff8f0">
+    <span class="eyebrow">BE PART OF THE CHANGE</span>
+    <h2 class="section-title">A small act can feed a big dream.</h2>
+    <p class="section-description">Join FoodShare and help build a community where no good food goes to waste.</p>
+    <a href="/register" class="btn btn-orange" style="margin-top:25px">Join FoodShare →</a>
+</section>
+
+{% endblock %}

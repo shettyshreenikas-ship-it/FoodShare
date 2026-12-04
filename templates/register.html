@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+{% block title %}Register | FoodShare{% endblock %}
+{% block content %}
+
+<div class="form-card">
+    <span class="eyebrow">JOIN OUR COMMUNITY</span>
+    <h1>Create account</h1>
+    <p>Choose how you want to make a difference.</p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Full name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email address</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" minlength="6" placeholder="Minimum 6 characters" required>
+        </div>
+
+        <div class="form-group">
+            <label>Account type</label>
+            <select name="role" required>
+                <option value="">Select your role</option>
+                <option value="donor">Food Donor</option>
+                <option value="receiver">Food Receiver</option>
+            </select>
+        </div>
+
+        <button class="btn btn-orange full-btn" type="submit">Create my account →</button>
+    </form>
+
+    <p style="margin-top:22px;text-align:center">
+        Already registered? <a href="/login" style="color:#f47732;font-weight:700">Login</a>
+    </p>
+</div>
+
+{% endblock %}

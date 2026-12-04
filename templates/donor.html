@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+{% block title %}Donor Dashboard | FoodShare{% endblock %}
+{% block content %}
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h3>DONOR MENU</h3>
+        <a class="active" href="/donor">▦ Overview</a>
+        <a href="#add-donation">＋ Add donation</a>
+        <a href="#my-donations">♡ My donations</a>
+        <a href="#requests">♧ Requests</a>
+        <a href="/logout">↗ Logout</a>
+    </aside>
+
+    <div class="dashboard-content">
+        <div class="dashboard-heading">
+            <span class="eyebrow">DONOR WORKSPACE</span>
+            <h1>Hello, {{ session.get('name') }} 👋</h1>
+            <p>Manage your food donations and help someone today.</p>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric"><span>Total donations</span><h2>{{ total }}</h2></div>
+            <div class="metric"><span>Available donations</span><h2>{{ available }}</h2></div>
+            <div class="metric"><span>Food requests</span><h2>{{ requests|length }}</h2></div>
+        </div>
+
+        <div class="panel" id="add-donation">
+            <h2>＋ Publish a food donation</h2>
+            <form method="POST" action="/donate">
+                <div class="form-group">
+                    <label>Food name</label>
+                    <input name="food_name" placeholder="Example: Fresh vegetable meals" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Food category</label>
+                    <select name="category">
+                        <option>Cooked Meals</option>
+                        <option>Vegetables</option>
+                        <option>Fruits</option>
+                        <option>Bakery</option>
+                        <option>Packaged Food</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input name="quantity" placeholder="Example: 20 meal boxes" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Pickup location</label>
+                    <input name="location" placeholder="Enter complete pickup address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expiry date</label>
+                    <input type="date" name="expiry" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="3" placeholder="Food details, pickup instructions, etc."></textarea>
+                </div>
+
+                <button class="btn btn-orange" type="submit">Publish donation →</button>
+            </form>
+        </div>
+
+        <div class="panel" id="my-donations">
+            <h2>My donations</h2>
+            {% if donations %}
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Food</th><th>Quantity</th><th>Location</th><th>Status</th></tr>
+                    {% for d in donations %}
+                    <tr>
+                        <td>{{ d.food_name }}</td>
+                        <td>{{ d.quantity }}</td>
+                        <td>{{ d.location }}</td>
+                        <td><span class="badge">{{ d.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% else %}
+            <div class="empty">No donations published yet.</div>
+            {% endif %}
+        </div>
+
+        <div class="panel" id="requests">
+            <h2>Requests for my donations</h2>
+            {% if requests %}
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Food</th><th>Receiver</th><th>Quantity</th><th>Status</th></tr>
+                    {% for r in requests %}
+                    <tr>
+                        <td>{{ r.food_name }}</td>
+                        <td>{{ r.receiver_name }}</td>
+                        <td>{{ r.quantity }}</td>
+                        <td>{{ r.request_status }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% else %}
+            <div class="empty">No requests received yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

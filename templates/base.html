@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FoodShare{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Food<span>Share</span><b>.</b></a>
+
+    <nav>
+        <a href="/">Home</a>
+        {% if session.get('role') == 'donor' %}
+            <a href="/donor">Dashboard</a>
+        {% elif session.get('role') == 'receiver' %}
+            <a href="/receiver">Explore Food</a>
+        {% elif session.get('role') == 'admin' %}
+            <a href="/admin">Admin</a>
+        {% else %}
+            <a href="/#how">How it works</a>
+        {% endif %}
+    </nav>
+
+    <div class="nav-right">
+        {% if session.get('user_id') %}
+            <span class="welcome">Hi, {{ session.get('name') }}</span>
+            <a class="btn btn-orange" href="/logout">Logout</a>
+        {% else %}
+            <a class="nav-login" href="/login">Login</a>
+            <a class="btn btn-orange" href="/register">Join us</a>
+        {% endif %}
+    </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <a href="/" class="logo footer-logo">Food<span>Share</span><b>.</b></a>
+    <p>Good food deserves a second chance. Together, let's fight hunger.</p>
+    <p class="copyright">© 2026 FoodShare | Share Food. Spread Happiness.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
