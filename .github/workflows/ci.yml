@@ -8,14 +8,14 @@ on:
     branches: [main]
 
 jobs:
-  build-and-check:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -25,8 +25,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Check Python syntax
+      - name: Run Python syntax check
         run: python -m py_compile app.py
+
+      - name: Run application tests
+        run: python -m pytest
 
       - name: Build Docker image
         run: docker build -t foodshare-app .
